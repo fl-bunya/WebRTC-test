@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Video Chat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>WebRTC Video Chat</h1>
+            <p>リアルタイムビデオ通話アプリ</p>
+        </header>
+
+        <main class="main">
+            <!-- ルーム参加セクション -->
+            <div id="join-section" class="join-section">
+                <div class="join-card">
+                    <h2>ルームに参加</h2>
+                    <div class="input-group">
+                        <input type="text" id="room-id" placeholder="ルームIDを入力" class="input">
+                        <button id="join-btn" class="btn btn-primary">参加</button>
+                    </div>
+                    <div class="room-info">
+                        <p>新しいルームを作成する場合は、任意のルームIDを入力してください。</p>
+                        <p>既存のルームに参加する場合は、そのルームIDを入力してください。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ビデオ通話セクション -->
+            <div id="video-section" class="video-section hidden">
+                <div class="video-container">
+                    <div class="video-grid">
+                        <div class="video-item">
+                            <video id="local-video" autoplay muted playsinline class="video"></video>
+                            <div class="video-label">あなた</div>
+                        </div>
+                        <div class="video-item">
+                            <video id="remote-video" autoplay playsinline class="video"></video>
+                            <div class="video-label">相手</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="toggle-video" class="btn btn-control">
+                        <span class="icon">📹</span>
+                        <span class="text">ビデオ停止</span>
+                    </button>
+                    <button id="toggle-audio" class="btn btn-control">
+                        <span class="icon">🎤</span>
+                        <span class="text">マイク停止</span>
+                    </button>
+                    <button id="leave-btn" class="btn btn-danger">
+                        <span class="icon">📞</span>
+                        <span class="text">通話終了</span>
+                    </button>
+                </div>
+
+                <div class="status">
+                    <div id="connection-status" class="status-item">
+                        <span class="status-dot connecting"></span>
+                        <span class="status-text">接続中...</span>
+                    </div>
+                    <div id="room-info" class="status-item">
+                        <span class="room-id"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
